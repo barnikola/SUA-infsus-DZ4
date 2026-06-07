@@ -1,0 +1,448 @@
+:root {
+  color: #17211d;
+  background: #f5f6f1;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  align-items: center;
+  background: #1b5c4a;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 12px;
+}
+
+button:hover {
+  background: #164b3d;
+}
+
+.secondary-link {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #cfd9d3;
+  border-radius: 6px;
+  color: #1b5c4a;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 8px;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+.secondary-link:hover {
+  background: #edf6f1;
+  border-color: #6ba38f;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #20312d;
+  color: #f7fbf1;
+  padding: 24px 18px;
+}
+
+.brand {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  color: #e9f2ee;
+  font-size: 33px;
+}
+
+.nav {
+  display: grid;
+  gap: 8px;
+}
+
+.nav button {
+  background: transparent;
+  color: #e9f2ee;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.nav button.active,
+.nav button:hover {
+  background: #31544a;
+}
+
+.content {
+  min-width: 0;
+  padding: 28px;
+}
+
+.workspace {
+  display: grid;
+  gap: 16px;
+}
+
+.page-header,
+.editor-header,
+.toolbar,
+.actions,
+.header-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.page-header,
+.editor-header,
+.toolbar {
+  justify-content: space-between;
+}
+
+.page-header h1,
+.editor h2 {
+  margin: 0;
+}
+
+.page-header h1 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.editor h2 {
+  font-size: 21px;
+}
+
+.eyebrow {
+  color: #6d4c1f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+}
+
+.toolbar {
+  background: #fff;
+  border: 1px solid #dde4dc;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.search {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: 10px;
+}
+
+.search input {
+  border: 0;
+  min-height: 36px;
+  outline: 0;
+  width: 100%;
+}
+
+.master-detail {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(290px, 0.8fr) minmax(360px, 1.2fr);
+}
+
+.list-pane,
+.editor {
+  background: #fff;
+  border: 1px solid #dde4dc;
+  border-radius: 8px;
+}
+
+.list-pane {
+  display: grid;
+  gap: 8px;
+  max-height: calc(100vh - 190px);
+  overflow: auto;
+  padding: 10px;
+}
+
+.list-item {
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid #d9e2dc;
+  color: #17211d;
+  display: grid;
+  gap: 4px;
+  justify-content: stretch;
+  min-height: 78px;
+  padding: 12px;
+  text-align: left;
+  width: 100%;
+}
+
+.list-item:hover,
+.list-item.selected {
+  background: #edf6f1;
+  border-color: #6ba38f;
+  color: #17211d;
+}
+
+.list-item span,
+.list-item small {
+  color: #5a6862;
+}
+
+.editor {
+  align-self: start;
+  padding: 18px;
+}
+
+.editor.compact {
+  max-width: 760px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.date-time-row {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 104px;
+}
+
+label {
+  color: #42504a;
+  display: grid;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 7px;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #cfd9d3;
+  border-radius: 6px;
+  color: #17211d;
+  min-height: 40px;
+  padding: 9px 10px;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.danger {
+  background: #9b2f2f;
+}
+
+.danger:hover {
+  background: #7f2525;
+}
+
+.notice,
+.error {
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.notice {
+  background: #e7f4ec;
+  color: #1a5e3c;
+}
+
+.error {
+  background: #f9e6e2;
+  color: #8b2c20;
+}
+
+/* ── Procesi page ─────────────────────────────────────────── */
+
+.procesi-starter {
+  background: #fff;
+  border: 1px solid #e4e7e2;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.starter-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.starter-form select {
+  flex: 1;
+}
+
+.procesi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.proces-kartica {
+  background: #fff;
+  border: 1px solid #e4e7e2;
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.proces-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.proces-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.proces-header strong {
+  font-size: 15px;
+}
+
+.faza-badge {
+  display: inline-block;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.proces-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #556;
+}
+
+.progress-track {
+  height: 6px;
+  background: #e8ebe6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.proces-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.proces-actions button {
+  flex: 1;
+  min-width: 120px;
+  font-size: 13px;
+  padding: 7px 12px;
+}
+
+.rezultat-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.rezultat-row select {
+  flex: 1;
+}
+
+.icon-btn {
+  padding: 6px 8px !important;
+  min-width: unset !important;
+  flex: unset !important;
+}
+
+.empty-state {
+  color: #8a9a8e;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.procesi-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #8a9a8e;
+}
+
+@media (max-width: 900px) {
+  .app-shell,
+  .master-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 16px;
+  }
+
+  .nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
