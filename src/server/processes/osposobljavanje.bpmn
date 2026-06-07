@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  id="Definitions_1"
+  targetNamespace="http://camunda.org/bpmn"
+  exporter="Camunda Modeler"
+  exporterVersion="5.0.0">
+
+  <bpmn:message id="Message_rezultatIspita" name="rezultatIspita" />
+
+  <bpmn:process id="osposobljavanje_kandidata" name="Osposobljavanje kandidata" isExecutable="true" camunda:historyTimeToLive="180">
+
+    <bpmn:startEvent id="Start" name="Kandidat&#10;upisan">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:userTask id="Task_teorija" name="Evidentiraj sat&#10;teorije">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:incoming>Flow_loop_teorija</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:exclusiveGateway id="GW_teorija" name="Dovoljno sati&#10;teorije?" default="Flow_loop_teorija">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_loop_teorija</bpmn:outgoing>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:userTask id="Task_voznja" name="Evidentiraj sat&#10;vožnje">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:incoming>Flow_loop_voznja</bpmn:incoming>
+      <bpmn:incoming>Flow_loop_voznja_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:exclusiveGateway id="GW_voznja" name="Dovoljno sati&#10;vožnje?" default="Flow_loop_voznja">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_loop_voznja</bpmn:outgoing>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:userTask id="Task_prijava" name="Prijavi kandidata&#10;na ispit">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:intermediateCatchEvent id="Event_cekanje" name="Čekanje na&#10;rezultat ispita">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_1" messageRef="Message_rezultatIspita" />
+    </bpmn:intermediateCatchEvent>
+
+    <bpmn:exclusiveGateway id="GW_polozio" name="Položio?" default="Flow_loop_voznja_2">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_loop_voznja_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:endEvent id="End" name="Vozačka&#10;dozvola">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Task_teorija" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_teorija" targetRef="GW_teorija" />
+    <bpmn:sequenceFlow id="Flow_loop_teorija" name="Ne" sourceRef="GW_teorija" targetRef="Task_teorija" />
+    <bpmn:sequenceFlow id="Flow_3" name="Da" sourceRef="GW_teorija" targetRef="Task_voznja">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${satiTeorija >= minSatiTeorija}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_voznja" targetRef="GW_voznja" />
+    <bpmn:sequenceFlow id="Flow_loop_voznja" name="Ne" sourceRef="GW_voznja" targetRef="Task_voznja" />
+    <bpmn:sequenceFlow id="Flow_5" name="Da" sourceRef="GW_voznja" targetRef="Task_prijava">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${satiVoznja >= minSatiVoznja}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_prijava" targetRef="Event_cekanje" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Event_cekanje" targetRef="GW_polozio" />
+    <bpmn:sequenceFlow id="Flow_loop_voznja_2" name="Nije položio" sourceRef="GW_polozio" targetRef="Task_voznja" />
+    <bpmn:sequenceFlow id="Flow_8" name="Položio" sourceRef="GW_polozio" targetRef="End">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${polozio == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="osposobljavanje_kandidata">
+
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="152" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="145" y="215" width="52" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_teorija_di" bpmnElement="Task_teorija">
+        <dc:Bounds x="240" y="150" width="120" height="80" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="GW_teorija_di" bpmnElement="GW_teorija" isMarkerVisible="true">
+        <dc:Bounds x="415" y="165" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="396" y="133" width="88" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_voznja_di" bpmnElement="Task_voznja">
+        <dc:Bounds x="520" y="150" width="120" height="80" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="GW_voznja_di" bpmnElement="GW_voznja" isMarkerVisible="true">
+        <dc:Bounds x="695" y="165" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="676" y="133" width="88" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_prijava_di" bpmnElement="Task_prijava">
+        <dc:Bounds x="800" y="150" width="120" height="80" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Event_cekanje_di" bpmnElement="Event_cekanje">
+        <dc:Bounds x="982" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="955" y="215" width="90" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="GW_polozio_di" bpmnElement="GW_polozio" isMarkerVisible="true">
+        <dc:Bounds x="1075" y="165" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1073" y="133" width="54" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="1192" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1176" y="215" width="68" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="188" y="190" /><di:waypoint x="240" y="190" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="360" y="190" /><di:waypoint x="415" y="190" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_loop_teorija_di" bpmnElement="Flow_loop_teorija">
+        <di:waypoint x="440" y="215" />
+        <di:waypoint x="440" y="290" />
+        <di:waypoint x="300" y="290" />
+        <di:waypoint x="300" y="230" />
+        <bpmndi:BPMNLabel><dc:Bounds x="354" y="272" width="18" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="465" y="190" /><di:waypoint x="520" y="190" />
+        <bpmndi:BPMNLabel><dc:Bounds x="484" y="172" width="18" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="640" y="190" /><di:waypoint x="695" y="190" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_loop_voznja_di" bpmnElement="Flow_loop_voznja">
+        <di:waypoint x="720" y="215" />
+        <di:waypoint x="720" y="310" />
+        <di:waypoint x="580" y="310" />
+        <di:waypoint x="580" y="230" />
+        <bpmndi:BPMNLabel><dc:Bounds x="634" y="292" width="18" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="745" y="190" /><di:waypoint x="800" y="190" />
+        <bpmndi:BPMNLabel><dc:Bounds x="764" y="172" width="18" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="920" y="190" /><di:waypoint x="982" y="190" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1018" y="190" /><di:waypoint x="1075" y="190" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_loop_voznja_2_di" bpmnElement="Flow_loop_voznja_2">
+        <di:waypoint x="1100" y="215" />
+        <di:waypoint x="1100" y="370" />
+        <di:waypoint x="580" y="370" />
+        <di:waypoint x="580" y="230" />
+        <bpmndi:BPMNLabel><dc:Bounds x="800" y="352" width="60" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1125" y="190" /><di:waypoint x="1192" y="190" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1139" y="172" width="42" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

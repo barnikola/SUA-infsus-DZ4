@@ -1,0 +1,33 @@
+{
+  "name": "sua-autoskola",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:server": "node --watch src/server/server.js",
+    "dev:client": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "node src/server/server.js",
+    "db:reset": "node src/server/db/reset.js",
+    "db:reset-kandidati": "node src/server/db/resetKandidati.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "lucide-react": "^0.468.0",
+    "pg": "^8.13.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^25.0.1",
+    "supertest": "^7.0.0",
+    "vite": "^6.0.1",
+    "vitest": "^2.1.8"
+  }
+}

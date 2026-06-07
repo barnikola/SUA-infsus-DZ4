@@ -1,0 +1,14 @@
+services:
+  camunda:
+    image: camunda/camunda-bpm-platform:run-latest
+    container_name: sua-camunda
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_APPLICATION_JSON: >-
+        {
+          "camunda.bpm.admin-user.id": "admin",
+          "camunda.bpm.admin-user.password": "admin",
+          "camunda.bpm.admin-user.firstName": "Admin"
+        }
+    restart: unless-stopped
